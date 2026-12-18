@@ -1,0 +1,33 @@
+#include "vehicle_purchase.h"
+// heavily referenced my javascript solution for this
+namespace vehicle_purchase {
+    using std::string;
+    // needs_license determines whether a license is needed to drive a type of
+    // vehicle. Only "car" and "truck" require a license.
+    bool needs_license(string kind) {
+        return kind == "car" || kind == "truck";
+    }
+    
+    // choose_vehicle recommends a vehicle for selection. It always recommends the
+    // vehicle that comes first in lexicographical order.
+    string choose_vehicle(string option1, string option2) {
+        if (option1 < option2) {
+            return option1 + " is clearly the better choice.";
+        } else {
+            return option2 + " is clearly the better choice.";
+        }
+    }
+    
+    // calculate_resell_price calculates how much a vehicle can resell for at a
+    // certain age.
+    double calculate_resell_price(double original_price, double age) {
+        if (age < 3) { 
+            return original_price * 0.80;    
+          } else if (age >= 3 && age < 10){     
+            return original_price * 0.70;
+          } else{   
+            return original_price * 0.50;  
+          }
+    }
+
+}  // namespace vehicle_purchase
